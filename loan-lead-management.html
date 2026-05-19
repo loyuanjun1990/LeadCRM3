@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Management — Personal Loan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #F7F6F3;
+  --bg2: #EEECEA;
+  --bg3: #E4E2DE;
+  --surface: #FFFFFF;
+  --border: #D8D5D0;
+  --border2: #C8C4BF;
+  --text: #1A1917;
+  --text2: #6B6860;
+  --text3: #9C9890;
+  --accent: #1A1917;
+  --green: #1A6645;
+  --green-bg: #DFFAEC;
+  --amber: #8A4E00;
+  --amber-bg: #FEF3DC;
+  --amber-border: #E8A020;
+  --blue: #0C3D8C;
+  --blue-bg: #E6EFFE;
+  --red: #8C1A1A;
+  --red-bg: #FEECEC;
+  --red-border: #E84040;
+  --teal: #085041;
+  --teal-bg: #DFFAF3;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* Layout */
+.shell{max-width:1200px;margin:0 auto;padding:24px 20px}
+header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:40px;height:40px;background:var(--text);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
+.brand-name{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.brand-sub{font-size:12px;color:var(--text2);margin-top:1px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{height:36px;padding:0 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-primary:hover{background:#333}
+.btn-ghost{background:var(--surface);color:var(--text2);border-color:var(--border)}
+.btn-ghost:hover{background:var(--bg2);color:var(--text)}
+.btn-wa{background:#F0FDF6;color:#128C52;border-color:#25D366}
+.btn-wa:hover{background:#DCFCE7}
+.btn-gmail{background:#FEF2F2;color:#B91C1C;border-color:#EA4335}
+.btn-gmail:hover{background:#FEE2E2}
+.btn-amber{background:#FFF8ED;color:var(--amber);border-color:var(--amber-border)}
+.btn-amber:hover{background:var(--amber-bg)}
+.btn-sm{height:30px;padding:0 12px;font-size:12px}
+.btn-danger{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.btn-danger:hover{background:#FEE2E2}
+
+/* Metrics */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.metric-label{font-size:11px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.metric-value{font-size:24px;font-weight:600;letter-spacing:-0.5px;font-family:'DM Mono',monospace}
+.metric-value.green{color:var(--green)}
+.metric-value.amber{color:var(--amber)}
+.metric-value.red{color:var(--red)}
+
+/* Pipeline */
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.pipe-step{padding:14px 12px;text-align:center;cursor:pointer;border-right:1px solid var(--border);transition:all 0.15s;position:relative}
+.pipe-step:last-child{border-right:none}
+.pipe-step:hover{filter:brightness(0.97)}
+.pipe-step.active-filter::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor;opacity:0.6}
+.pipe-icon{font-size:18px;margin-bottom:4px}
+.pipe-count{font-size:22px;font-weight:600;display:block;font-family:'DM Mono',monospace;letter-spacing:-0.5px}
+.pipe-label{font-size:11px;font-weight:500;display:block;margin-top:2px}
+.pipe-step.processing{background:#FEF9EC;color:#8A5200}
+.pipe-step.waiting{background:#EEF3FD;color:#0C3D8C}
+.pipe-step.rejected{background:#FEF2F2;color:#8C1A1A}
+.pipe-step.done{background:#EDFAF4;color:#085041}
+
+/* Banner */
+.banner{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.banner.show{display:flex}
+.banner-left{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--amber)}
+.banner-count{background:var(--amber-border);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600}
+
+/* Controls */
+.controls{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.search-wrap{position:relative}
+.search-wrap input{height:36px;width:210px;padding:0 10px 0 34px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif}
+.search-wrap input:focus{outline:none;border-color:var(--border2)}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none}
+.filter-select{height:36px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer}
+.filter-select:focus{outline:none}
+.controls-right{margin-left:auto;display:flex;gap:8px}
+
+/* Table */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);background:var(--bg2)}
+tbody tr{border-bottom:1px solid var(--bg2);transition:background 0.1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg)}
+tbody tr.unassigned-row{background:#FFFDF5}
+tbody td{padding:11px 12px;color:var(--text);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Amount input */
+.amount-input{width:90px;border:none;background:transparent;font-size:13px;color:var(--text);font-weight:500;text-align:right;padding:3px 5px;border-radius:4px;font-family:'DM Mono',monospace;transition:background 0.1s}
+.amount-input:hover{background:var(--bg2)}
+.amount-input:focus{outline:none;background:var(--bg2);border-bottom:2px solid var(--border2)}
+.amount-input::placeholder{color:var(--text3);font-weight:400;font-size:12px;font-family:'DM Sans',sans-serif}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:0.2px}
+.badge.processing{background:var(--amber-bg);color:var(--amber)}
+.badge.waiting{background:var(--blue-bg);color:var(--blue)}
+.badge.rejected{background:var(--red-bg);color:var(--red)}
+.badge.done{background:var(--teal-bg);color:var(--teal)}
+.src-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px}
+.src-badge.gads{background:#F3F1EB;color:#444}
+.src-badge.wa{background:#F0FDF6;color:#128C52}
+.src-badge.gmail{background:#FEF2F2;color:#B91C1C}
+.src-badge.other{background:#F3F1EB;color:#555}
+.unassigned-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;background:#FEF3C7;color:#92400E;cursor:pointer;border:1px solid #FDE68A}
+.unassigned-pill:hover{background:#FDE68A}
+
+select.inline{border:none;background:transparent;font-size:12px;color:var(--text2);cursor:pointer;padding:2px 4px;border-radius:4px;font-family:'DM Sans',sans-serif;max-width:100px}
+select.inline:hover{background:var(--bg2)}
+select.inline:focus{outline:none}
+
+.empty-state{padding:48px 20px;text-align:center;color:var(--text3)}
+.empty-state i{font-size:32px;margin-bottom:8px;display:block;opacity:0.4}
+.empty-state p{font-size:14px}
+
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(20,18,16,0.5);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:24px;width:460px;max-width:95vw;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-md)}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:18px;letter-spacing:-0.3px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;transition:border 0.15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--border2);background:var(--surface)}
+.form-group input[type=date]{height:38px}
+.form-group textarea{resize:vertical;min-height:64px;line-height:1.5}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amount-group{background:var(--bg2);border-radius:var(--radius-sm);padding:12px;border:1.5px dashed var(--border2);margin-bottom:14px}
+.amount-group label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.amount-group input{width:100%;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-family:'DM Mono',monospace}
+.amount-group input:focus{outline:none;border-color:var(--border2)}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.status-opt{padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;font-size:12px;font-weight:500;text-align:center;background:var(--bg);color:var(--text2);transition:all 0.1s}
+.status-opt.sel-processing{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.status-opt.sel-waiting{background:var(--blue-bg);color:var(--blue);border-color:#5B8FDB}
+.status-opt.sel-rejected{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.status-opt.sel-done{background:var(--teal-bg);color:var(--teal);border-color:#1D9E75}
+.agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.agent-opt{padding:10px 8px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;font-size:12px;font-weight:500;text-align:center;background:var(--bg);color:var(--text2);transition:all 0.1s}
+.agent-opt:hover{border-color:var(--border2);background:var(--bg2)}
+.agent-opt.selected{background:var(--blue-bg);color:var(--blue);border-color:#5B8FDB}
+.agent-count-label{font-size:10px;font-weight:400;display:block;margin-top:2px;opacity:0.7}
+.assign-info-box{background:var(--bg2);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px}
+.assign-info-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.assign-info-row:last-child{margin-bottom:0}
+.assign-info-row span:first-child{color:var(--text2)}
+.assign-info-row span:last-child{font-weight:500}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--bg2)}
+.section-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:6px;display:block}
+.progress-lbl{font-size:12px;color:var(--text2);margin-bottom:8px}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:10px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;z-index:999;opacity:0;transform:translateY(10px);transition:all 0.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Overdue */
+.overdue{color:#B91C1C;font-weight:600}
+
+/* Save indicator */
+.save-indicator{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.save-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+
+@media(max-width:768px){
+  .shell{padding:16px 12px}
+  .pipeline{grid-template-columns:repeat(2,1fr)}
+  .pipeline .pipe-step:nth-child(2){border-right:none}
+  .pipeline .pipe-step:nth-child(3){border-top:1px solid var(--border)}
+  .pipeline .pipe-step:nth-child(4){border-top:1px solid var(--border);border-right:none}
+  table{font-size:12px}
+  .controls-right{margin-left:0}
+  .header-actions{width:100%}
+  .btn{font-size:12px;height:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-building-bank"></i></div>
+      <div>
+        <div class="brand-name">Lead Management</div>
+        <div class="brand-sub">Personal Loan · Google Ads Team</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="save-indicator" id="saveIndicator"><span class="save-dot"></span> Data saved locally</div>
+    </div>
+  </header>
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+    <button class="btn btn-gmail" onclick="simulateGmail()"><i class="ti ti-brand-gmail"></i> Simulate Gmail lead</button>
+    <button class="btn btn-wa" onclick="simulateWhatsApp()"><i class="ti ti-brand-whatsapp"></i> Simulate WhatsApp lead</button>
+    <button class="btn btn-primary" onclick="openModal()" style="margin-left:auto"><i class="ti ti-plus"></i> Add lead</button>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="pipeline" id="pipeline">
+    <div class="pipe-step processing" data-status="In Processing" onclick="togglePipeFilter('In Processing')">
+      <div class="pipe-icon"><i class="ti ti-loader"></i></div>
+      <span class="pipe-count" id="pc-processing">0</span>
+      <span class="pipe-label">In Processing</span>
+    </div>
+    <div class="pipe-step waiting" data-status="Waiting Document" onclick="togglePipeFilter('Waiting Document')">
+      <div class="pipe-icon"><i class="ti ti-file-text"></i></div>
+      <span class="pipe-count" id="pc-waiting">0</span>
+      <span class="pipe-label">Waiting Document</span>
+    </div>
+    <div class="pipe-step rejected" data-status="Rejected" onclick="togglePipeFilter('Rejected')">
+      <div class="pipe-icon"><i class="ti ti-x"></i></div>
+      <span class="pipe-count" id="pc-rejected">0</span>
+      <span class="pipe-label">Rejected</span>
+    </div>
+    <div class="pipe-step done" data-status="Done Deal" onclick="togglePipeFilter('Done Deal')">
+      <div class="pipe-icon"><i class="ti ti-check"></i></div>
+      <span class="pipe-count" id="pc-done">0</span>
+      <span class="pipe-label">Done Deal</span>
+    </div>
+  </div>
+
+  <div class="banner" id="unassignedBanner">
+    <div class="banner-left">
+      <i class="ti ti-alert-triangle"></i>
+      <span id="unassignedText">Unassigned leads waiting</span>
+      <span class="banner-count" id="unassignedCount">0</span>
+    </div>
+    <button class="btn btn-amber btn-sm" onclick="openAssignQueue()">Assign leads →</button>
+  </div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <i class="ti ti-search search-icon"></i>
+      <input type="text" id="searchBox" placeholder="Search name or phone…" oninput="render()">
+    </div>
+    <select class="filter-select" id="filterAgent" onchange="render()">
+      <option value="">All agents</option>
+      <option value="__unassigned__">⚠ Unassigned</option>
+    </select>
+    <select class="filter-select" id="filterSrc" onchange="render()">
+      <option value="">All sources</option>
+      <option>Google Ads</option><option>Gmail</option><option>WhatsApp</option><option>Referral</option><option>Walk-in</option><option>Other</option>
+    </select>
+    <div class="controls-right">
+      <button class="btn btn-ghost btn-sm" id="clearBtn" onclick="clearFilters()" style="display:none"><i class="ti ti-x"></i> Clear filter</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:145px">Name</th>
+          <th style="width:115px">Phone</th>
+          <th style="width:115px;text-align:right">Loan (RM) <span style="font-size:9px;font-weight:400;color:#aaa">✏ agent fills</span></th>
+          <th style="width:90px">Source</th>
+          <th style="width:130px">Status</th>
+          <th style="width:110px">Agent</th>
+          <th style="width:95px">Lead Date</th>
+          <th style="width:95px">Follow-up</th>
+          <th style="width:60px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <i class="ti ti-inbox"></i>
+      <p>No leads match your filter.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Add new lead</div>
+    <div class="form-2col">
+      <div class="form-group"><label>Full name *</label><input id="f_name" placeholder="Ahmad Razif"></div>
+      <div class="form-group"><label>Phone *</label><input id="f_phone" placeholder="012-3456789"></div>
+    </div>
+    <div class="amount-group">
+      <label><i class="ti ti-pencil" style="font-size:13px"></i> Loan amount (RM) — agent fills this in</label>
+      <input id="f_amount" type="number" placeholder="Agent will enter the loan amount…">
+    </div>
+    <div class="form-group"><label>Monthly income (RM)</label><input id="f_income" type="number" placeholder="4000"></div>
+    <div class="form-2col">
+      <div class="form-group"><label>Source</label>
+        <select id="f_src"><option>Google Ads</option><option>Gmail</option><option>WhatsApp</option><option>Referral</option><option>Walk-in</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Keyword (Google Ads)</label><input id="f_keyword" placeholder="personal loan Malaysia"></div>
+    </div>
+    <div class="form-2col">
+      <div class="form-group"><label>Lead date *</label><input id="f_leaddate" type="date"></div>
+      <div class="form-group"><label>Follow-up date</label><input id="f_followup" type="date"></div>
+    </div>
+    <div class="form-group">
+      <span class="section-lbl">Status</span>
+      <div class="status-grid">
+        <div class="status-opt" data-val="In Processing" onclick="selectStatus(this)"><i class="ti ti-loader"></i> In Processing</div>
+        <div class="status-opt" data-val="Waiting Document" onclick="selectStatus(this)"><i class="ti ti-file-text"></i> Waiting Document</div>
+        <div class="status-opt" data-val="Rejected" onclick="selectStatus(this)"><i class="ti ti-x"></i> Rejected</div>
+        <div class="status-opt" data-val="Done Deal" onclick="selectStatus(this)"><i class="ti ti-check"></i> Done Deal</div>
+      </div>
+    </div>
+    <div class="form-group" style="margin-top:14px">
+      <label>Assign agent <span style="font-weight:400;color:var(--text3)">(or leave for leader to assign)</span></label>
+      <select id="f_agent"><option value="">— Unassigned —</option></select>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="f_notes" placeholder="Optional remarks…"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveLead()"><i class="ti ti-check"></i> Save lead</button>
+    </div>
+  </div>
+</div>
+
+<!-- Assign modal -->
+<div class="modal-bg" id="assignBg">
+  <div class="modal">
+    <div class="modal-title">Assign Lead to Agent</div>
+    <div id="assignQueue"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAssignQueue()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const AGENTS = ["Amirah","Farid","Siti","Hafiz","Nurul","Zulkifli"];
+const STATUSES = ["In Processing","Waiting Document","Rejected","Done Deal"];
+const STATUS_KEY = {"In Processing":"processing","Waiting Document":"waiting","Rejected":"rejected","Done Deal":"done"};
+const STORAGE_KEY = "loan_leads_v1";
+
+// --- Persistence ---
+function saveLeads() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({leads, nextId})); } catch(e){}
+}
+function loadLeads() {
+  try {
+    const d = localStorage.getItem(STORAGE_KEY);
+    if (d) { const p = JSON.parse(d); leads = p.leads || []; nextId = p.nextId || 1; return; }
+  } catch(e){}
+  // Default sample data on first load
+  leads = [
+    {id:1,name:"Ahmad Razif",phone:"012-3341290",amount:60000,income:5500,src:"Google Ads",keyword:"personal loan Malaysia",status:"In Processing",agent:"Amirah",leaddate:"2026-05-15",followup:"2026-05-20",notes:"Stable govt job"},
+    {id:2,name:"Lim Wei Ling",phone:"016-7821034",amount:0,income:3200,src:"Gmail",keyword:"",status:"Waiting Document",agent:"Farid",leaddate:"2026-05-17",followup:"2026-05-21",notes:"Enquiry via email"},
+    {id:3,name:"Nurul Huda",phone:"019-5521447",amount:0,income:4100,src:"WhatsApp",keyword:"",status:"In Processing",agent:"Siti",leaddate:"2026-05-16",followup:"",notes:"WhatsApp enquiry"},
+    {id:4,name:"Rajesh Kumar",phone:"011-2938801",amount:80000,income:7000,src:"Google Ads",keyword:"high amount personal loan",status:"Done Deal",agent:"Hafiz",leaddate:"2026-05-14",followup:"",notes:"Disbursed"},
+    {id:5,name:"Sarina Mohd",phone:"013-6678992",amount:20000,income:2800,src:"Google Ads",keyword:"personal loan low income",status:"Rejected",agent:"Nurul",leaddate:"2026-05-13",followup:"",notes:"DTI too high"},
+    {id:6,name:"Tan Boon Huat",phone:"017-4412038",amount:55000,income:6000,src:"Walk-in",keyword:"",status:"Done Deal",agent:"Zulkifli",leaddate:"2026-05-12",followup:"",notes:"Closed successfully"},
+  ];
+  nextId = 7;
+}
+
+let leads = [], nextId = 1, pipeFilter = null, editingId = null, selectedStatus = "In Processing";
+const WA_SAMPLES = [{name:"Mohd Hafizi",phone:"011-3892201"},{name:"",phone:"019-7712834"},{name:"Priya Nair",phone:"016-4490087"},{name:"",phone:"013-2281193"}];
+const GMAIL_SAMPLES = [{name:"Zainab Othman",phone:"012-8847231",keyword:"personal loan fast approval"},{name:"Kevin Loh",phone:"017-3312908",keyword:"low interest personal loan"},{name:"Nor Asilah",phone:"019-6621774",keyword:"personal loan Malaysia"}];
+let waIdx = 0, gmailIdx = 0;
+
+function fmt(n){return n?Number(n).toLocaleString('en-MY'):''}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(d){if(!d)return'—';const[y,m,day]=d.split('-');return`${day}/${m}/${y}`}
+function agentCount(a){return leads.filter(l=>l.agent===a).length}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function updateMetrics(){
+  const total=leads.length, done=leads.filter(l=>l.status==="Done Deal").length;
+  const gads=leads.filter(l=>l.src==="Google Ads").length;
+  const unassigned=leads.filter(l=>!l.agent).length;
+  const rate=total?Math.round(done/total*100):0;
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="metric-label">Total Leads</div><div class="metric-value">${total}</div></div>
+    <div class="metric"><div class="metric-label">Done Deals</div><div class="metric-value green">${done}</div></div>
+    <div class="metric"><div class="metric-label">Conversion</div><div class="metric-value">${rate}%</div></div>
+    <div class="metric"><div class="metric-label">Google Ads</div><div class="metric-value amber">${gads}</div></div>
+    <div class="metric"><div class="metric-label">Unassigned</div><div class="metric-value ${unassigned>0?'red':''}">${unassigned}</div></div>
+  `;
+  document.getElementById('pc-processing').textContent=leads.filter(l=>l.status==="In Processing").length;
+  document.getElementById('pc-waiting').textContent=leads.filter(l=>l.status==="Waiting Document").length;
+  document.getElementById('pc-rejected').textContent=leads.filter(l=>l.status==="Rejected").length;
+  document.getElementById('pc-done').textContent=leads.filter(l=>l.status==="Done Deal").length;
+  const u=leads.filter(l=>!l.agent).length;
+  const banner=document.getElementById('unassignedBanner');
+  if(u>0){banner.classList.add('show');document.getElementById('unassignedCount').textContent=u;document.getElementById('unassignedText').textContent=`${u} lead${u>1?'s':''} waiting for assignment`;}
+  else banner.classList.remove('show');
+}
+
+function togglePipeFilter(s){
+  pipeFilter=pipeFilter===s?null:s;
+  document.querySelectorAll('.pipe-step').forEach(el=>el.classList.toggle('active-filter',el.dataset.status===pipeFilter));
+  document.getElementById('clearBtn').style.display=(pipeFilter||document.getElementById('searchBox').value||document.getElementById('filterAgent').value||document.getElementById('filterSrc').value)?'inline-flex':'none';
+  render();
+}
+function clearFilters(){
+  pipeFilter=null;
+  document.querySelectorAll('.pipe-step').forEach(el=>el.classList.remove('active-filter'));
+  document.getElementById('searchBox').value='';document.getElementById('filterAgent').value='';document.getElementById('filterSrc').value='';
+  document.getElementById('clearBtn').style.display='none';render();
+}
+function populateAgentFilter(){
+  const sel=document.getElementById('filterAgent');
+  AGENTS.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o);});
+}
+function populateAgentModal(){
+  const sel=document.getElementById('f_agent');
+  sel.innerHTML='<option value="">— Unassigned —</option>';
+  AGENTS.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=`${a} (${agentCount(a)} leads)`;sel.appendChild(o);});
+}
+function selectStatus(el){
+  document.querySelectorAll('.status-opt').forEach(o=>o.className='status-opt');
+  selectedStatus=el.dataset.val;el.classList.add('sel-'+STATUS_KEY[el.dataset.val]);
+}
+function setStatusInModal(val){
+  selectedStatus=val;
+  document.querySelectorAll('.status-opt').forEach(o=>{o.className='status-opt';if(o.dataset.val===val)o.classList.add('sel-'+STATUS_KEY[val]);});
+}
+function srcClass(s){if(s==='WhatsApp')return'wa';if(s==='Gmail')return'gmail';if(s==='Google Ads')return'gads';return'other';}
+function srcIcon(s){if(s==='WhatsApp')return'ti-brand-whatsapp';if(s==='Gmail')return'ti-brand-gmail';if(s==='Google Ads')return'ti-brand-google';return'ti-users';}
+
+function updateAmount(id,val){
+  const l=leads.find(x=>x.id===id);if(l){l.amount=parseFloat(val)||0;saveLeads();updateMetrics();}
+}
+
+function render(){
+  const q=document.getElementById('searchBox').value.toLowerCase();
+  const fa=document.getElementById('filterAgent').value;
+  const fsrc=document.getElementById('filterSrc').value;
+  let filtered=leads.filter(l=>{
+    const am=fa===''||(fa==='__unassigned__'?!l.agent:l.agent===fa);
+    return(!q||(l.name.toLowerCase().includes(q)||l.phone.includes(q)))&&(!pipeFilter||l.status===pipeFilter)&&am&&(!fsrc||l.src===fsrc);
+  });
+  const tbody=document.getElementById('tbody');
+  const empty=document.getElementById('emptyState');
+  if(!filtered.length){tbody.innerHTML='';empty.style.display='block';updateMetrics();return;}
+  empty.style.display='none';
+  const todayStr=today();
+  tbody.innerHTML=filtered.map(l=>{
+    const key=STATUS_KEY[l.status]||'processing';
+    const overdue=l.followup&&l.followup<todayStr&&l.status!=="Done Deal";
+    const isUnassigned=!l.agent;
+    return`<tr class="${isUnassigned?'unassigned-row':''}">
+      <td style="font-weight:600" title="${l.name}">${l.name}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px">${l.phone}</td>
+      <td style="text-align:right"><input class="amount-input" type="number" value="${l.amount||''}" placeholder="Enter amount" onchange="updateAmount(${l.id},this.value)" onblur="updateAmount(${l.id},this.value)"></td>
+      <td><span class="src-badge ${srcClass(l.src)}"><i class="ti ${srcIcon(l.src)}" style="font-size:11px"></i>${l.src}</span></td>
+      <td>
+        <select class="inline" onchange="changeStatus(${l.id},this.value)">${STATUSES.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select>
+        <span class="badge ${key}" style="margin-top:3px;display:block;width:fit-content">${l.status}</span>
+      </td>
+      <td>${isUnassigned?`<span class="unassigned-pill" onclick="quickAssign(${l.id})"><i class="ti ti-alert-triangle" style="font-size:10px"></i> Assign now</span>`:`<select class="inline" onchange="changeAgent(${l.id},this.value)">${AGENTS.map(a=>`<option ${a===l.agent?'selected':''}>${a}</option>`).join('')}</select>`}</td>
+      <td style="color:var(--text2);font-size:12px">${fmtDate(l.leaddate)}</td>
+      <td class="${overdue?'overdue':''}" style="font-size:12px">${fmtDate(l.followup)}</td>
+      <td style="text-align:center;white-space:nowrap">
+        <button onclick="editLead(${l.id})" style="background:none;border:none;cursor:pointer;color:var(--text3);padding:3px" title="Edit"><i class="ti ti-edit" style="font-size:15px"></i></button>
+        <button onclick="deleteLead(${l.id})" style="background:none;border:none;cursor:pointer;color:var(--text3);padding:3px" title="Delete"><i class="ti ti-trash" style="font-size:15px"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+  updateMetrics();
+}
+
+function changeStatus(id,val){const l=leads.find(x=>x.id===id);if(l){l.status=val;saveLeads();render();}}
+function changeAgent(id,val){const l=leads.find(x=>x.id===id);if(l){l.agent=val;saveLeads();render();}}
+
+function quickAssign(id){const l=leads.find(x=>x.id===id);if(l)showAssignModal(l);}
+function showAssignModal(lead){
+  document.getElementById('assignQueue').innerHTML=`
+    <div class="assign-info-box">
+      <div class="assign-info-row"><span>Name</span><span>${lead.name}</span></div>
+      <div class="assign-info-row"><span>Phone</span><span>${lead.phone}</span></div>
+      <div class="assign-info-row"><span>Source</span><span>${lead.src}</span></div>
+      <div class="assign-info-row"><span>Lead date</span><span>${fmtDate(lead.leaddate)}</span></div>
+    </div>
+    <span class="section-lbl">Select agent</span>
+    <div class="agent-grid">${AGENTS.map(a=>`<div class="agent-opt" onclick="assignSingle(${lead.id},'${a}',this)">${a}<span class="agent-count-label">${agentCount(a)} leads</span></div>`).join('')}</div>
+  `;
+  document.getElementById('assignBg').classList.add('open');
+}
+function assignSingle(id,agent,el){
+  document.querySelectorAll('.agent-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');
+  const l=leads.find(x=>x.id===id);if(l){l.agent=agent;saveLeads();render();}
+  setTimeout(()=>document.getElementById('assignBg').classList.remove('open'),350);
+  showToast(`Lead assigned to ${agent}`);
+}
+function openAssignQueue(){
+  const unassigned=leads.filter(l=>!l.agent);
+  if(!unassigned.length)return;
+  let idx=0;
+  function showNext(){
+    if(idx>=unassigned.length){closeAssignQueue();return;}
+    const lead=unassigned[idx];
+    document.getElementById('assignQueue').innerHTML=`
+      <div class="progress-lbl">${idx+1} of ${unassigned.length} unassigned</div>
+      <div class="assign-info-box">
+        <div class="assign-info-row"><span>Name</span><span style="font-weight:600">${lead.name}</span></div>
+        <div class="assign-info-row"><span>Phone</span><span>${lead.phone}</span></div>
+        <div class="assign-info-row"><span>Source</span><span>${lead.src}</span></div>
+        <div class="assign-info-row"><span>Date</span><span>${fmtDate(lead.leaddate)}</span></div>
+      </div>
+      <span class="section-lbl">Select agent</span>
+      <div class="agent-grid">${AGENTS.map(a=>`<div class="agent-opt" onclick="queueAssign(${lead.id},'${a}')">${a}<span class="agent-count-label">${agentCount(a)} leads</span></div>`).join('')}</div>
+    `;
+    document.getElementById('assignBg').classList.add('open');
+    window.queueAssign=function(id,agent){
+      const l=leads.find(x=>x.id===id);if(l){l.agent=agent;saveLeads();}
+      idx++;if(idx>=unassigned.length){closeAssignQueue();render();showToast('All leads assigned!');}else showNext();
+    };
+  }
+  showNext();
+}
+function closeAssignQueue(){document.getElementById('assignBg').classList.remove('open');render();}
+
+function simulateWhatsApp(){
+  const s=WA_SAMPLES[waIdx%WA_SAMPLES.length];waIdx++;
+  const name=s.name||s.phone;
+  leads.unshift({id:nextId++,name,phone:s.phone,amount:0,income:0,src:"WhatsApp",keyword:"",status:"In Processing",agent:"",leaddate:today(),followup:"",notes:`WhatsApp enquiry${!s.name?' — name not captured':''}`});
+  saveLeads();render();showToast('New WhatsApp lead added!');
+  setTimeout(()=>{if(!document.getElementById('assignBg').classList.contains('open'))openAssignQueue();},400);
+}
+function simulateGmail(){
+  const s=GMAIL_SAMPLES[gmailIdx%GMAIL_SAMPLES.length];gmailIdx++;
+  leads.unshift({id:nextId++,name:s.name,phone:s.phone,amount:0,income:0,src:"Gmail",keyword:s.keyword,status:"In Processing",agent:"",leaddate:today(),followup:"",notes:"Lead from Gmail / Google Ads form"});
+  saveLeads();render();showToast('New Gmail lead added!');
+  setTimeout(()=>{if(!document.getElementById('assignBg').classList.contains('open'))openAssignQueue();},400);
+}
+
+function exportCSV(){
+  const headers=["Name","Phone","Loan Amount","Source","Status","Agent","Lead Date","Follow-up","Notes"];
+  const rows=leads.map(l=>[l.name,l.phone,l.amount||'',l.src,l.status,l.agent||'Unassigned',l.leaddate,l.followup||'',l.notes].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  const csv=[headers.join(','),...rows].join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`leads_${today()}.csv`;a.click();
+  URL.revokeObjectURL(url);showToast('CSV exported!');
+}
+
+function openModal(lead=null){
+  editingId=lead?lead.id:null;populateAgentModal();
+  document.getElementById('modalTitle').textContent=lead?'Edit Lead':'Add New Lead';
+  document.getElementById('f_name').value=lead?lead.name:'';
+  document.getElementById('f_phone').value=lead?lead.phone:'';
+  document.getElementById('f_amount').value=lead&&lead.amount?lead.amount:'';
+  document.getElementById('f_income').value=lead&&lead.income?lead.income:'';
+  document.getElementById('f_src').value=lead?lead.src:'Google Ads';
+  document.getElementById('f_keyword').value=lead?lead.keyword:'';
+  document.getElementById('f_leaddate').value=lead?lead.leaddate:today();
+  document.getElementById('f_followup').value=lead?lead.followup:'';
+  document.getElementById('f_agent').value=lead?lead.agent:'';
+  document.getElementById('f_notes').value=lead?lead.notes:'';
+  setStatusInModal(lead?lead.status:'In Processing');
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('open');}
+function saveLead(){
+  const name=document.getElementById('f_name').value.trim();
+  const phone=document.getElementById('f_phone').value.trim();
+  const leaddate=document.getElementById('f_leaddate').value;
+  if(!name||!phone){alert('Name and phone are required.');return;}
+  if(!leaddate){alert('Lead date is required.');return;}
+  const data={name,phone,amount:parseFloat(document.getElementById('f_amount').value)||0,income:parseFloat(document.getElementById('f_income').value)||0,src:document.getElementById('f_src').value,keyword:document.getElementById('f_keyword').value.trim(),status:selectedStatus,agent:document.getElementById('f_agent').value,leaddate,followup:document.getElementById('f_followup').value,notes:document.getElementById('f_notes').value.trim()};
+  if(editingId){const i=leads.findIndex(l=>l.id===editingId);if(i>-1)leads[i]={...leads[i],...data};}
+  else leads.unshift({id:nextId++,...data});
+  saveLeads();closeModal();render();showToast(editingId?'Lead updated!':'Lead added!');
+}
+function editLead(id){const l=leads.find(x=>x.id===id);if(l)openModal(l);}
+function deleteLead(id){if(!confirm('Remove this lead? This cannot be undone.'))return;leads=leads.filter(l=>l.id!==id);saveLeads();render();showToast('Lead removed.');}
+
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.getElementById('assignBg').addEventListener('click',function(e){if(e.target===this)closeAssignQueue();});
+
+loadLeads();
+populateAgentFilter();
+render();
+</script>
+</body>
+</html>
